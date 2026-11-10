@@ -1,6 +1,6 @@
 {
   "_comment": "Edit, then run: python3 _tools/build.py   (see README.md). appStoreURL empty = 'Coming soon to the App Store'.",
-  "appStoreURL": "",
+  "appStoreURL": "https://apps.apple.com/app/id6824064215",
   "pinterest_verify": "36a3571c000689612ba0c30f00166bbd",
   "social": {
     "_comment": "Footer social links, in this order. Icons are in _src/social-icons.json.",
