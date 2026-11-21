@@ -129,6 +129,7 @@
     {"q": "How many students and goals?", "a": "Up to 6 students per session and up to 5 goals per student. Add students and goals any time during the session."}
   ],
   "faq_more": "More answers on the Support page",
+  "datasheet_promo": "Keep a paper record too? <a href=\"/datasheet/\">Get our free printable data sheet</a>.",
 
   "cta_title": "Ready for your next session?",
   "cta_text": "Free for 7 days. No account to create."

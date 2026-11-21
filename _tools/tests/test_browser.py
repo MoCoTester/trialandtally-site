@@ -10,7 +10,8 @@ import pytest
 from playwright.sync_api import expect
 from conftest import LANGS, VIEWPORTS, assert_clean, external_requests, run_axe, scroll_through
 
-ALL_PAGES = ["/", "/support/", "/privacy/", "/terms/", "/es/", "/es/support/", "/es/privacy/", "/es/terms/"]
+ALL_PAGES = ["/", "/support/", "/privacy/", "/terms/", "/datasheet/", "/es/", "/es/support/", "/es/privacy/", "/es/terms/",
+             "/es/datasheet/"]
 
 DEMO = {
     "en": {"correct": "Correct", "incorrect": "Incorrect", "prompted": "Prompted", "verbal": "Verbal",

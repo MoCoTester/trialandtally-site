@@ -8,7 +8,8 @@ Sources (edit these, not the generated pages):
   _src/social-icons.json     the footer's social icons (SVG paths)
   _src/home.html             home page body, with {{key}} placeholders
   _src/strings/{en,es}.json  home page wording
-  _src/pages/{en,es}/*.html  Support, Privacy and Terms content (unchanged from the old site)
+  _src/pages/{en,es}/*.html  Support, Privacy and Terms content (unchanged from the old site) and the
+                             free data sheet page ({{gdoc_button}} appears once datasheet_gdoc is set)
   _src/pages/404.html        the bilingual 404 page
 
 Writes: index.html, es/index.html, support/, privacy/, terms/, es/support/, es/privacy/,
@@ -39,6 +40,7 @@ CHROME = {
         "skip": "Skip to main content",
         "nav_label": "Main",
         "home": "Home", "support": "Support", "privacy": "Privacy", "terms": "Terms",
+        "datasheet": "Free data sheet",
         "how": "How it works", "try": "Try it", "pricing": "Pricing",
         "lang_label": "Language", "other_lang_name": "Español", "other_lang_title": "Ver en español",
         "footer_promise": "No accounts. No tracking. No cookies. Nothing kept after End &amp; Clear.",
@@ -50,6 +52,7 @@ CHROME = {
         "skip": "Ir al contenido principal",
         "nav_label": "Principal",
         "home": "Inicio", "support": "Ayuda", "privacy": "Privacidad", "terms": "Términos",
+        "datasheet": "Hoja de datos gratis",
         "how": "Cómo funciona", "try": "Pruébalo", "pricing": "Precio",
         "lang_label": "Idioma", "other_lang_name": "English", "other_lang_title": "View in English",
         "footer_promise": "Sin cuentas. Sin rastreo. Sin cookies. Nada se guarda después de Terminar y borrar.",
@@ -65,20 +68,54 @@ PAGES = [
     ("support", "/support/", "/es/support/"),
     ("privacy", "/privacy/", "/es/privacy/"),
     ("terms", "/terms/", "/es/terms/"),
+    ("datasheet", "/datasheet/", "/es/datasheet/"),
 ]
 # Footer social links: config.json key -> name shown to screen readers ("Trial&Tally on Instagram").
 SOCIAL_NAMES = {"instagram": "Instagram", "facebook": "Facebook", "tiktok": "TikTok", "youtube": "YouTube",
                 "pinterest": "Pinterest", "x": "X", "threads": "Threads"}
+# Link-preview text and image for pages with their own share card (others use the home page's).
+SHARE_OVERRIDES = {
+    "datasheet": {
+        "en": ("Free SLP data sheet for IEP goal tracking",
+               "Up to 4 goals per student, with room for the date, a note and the score every session. Free to print and share.",
+               "The Trial&amp;Tally free printable data sheet: Data sheet for IEP goal tracking, up to 4 goals per student."),
+        "es": ("Hoja de datos gratis para objetivos del IEP",
+               "Hasta 4 objetivos por estudiante, con espacio para la fecha, una nota y el resultado de cada sesión. Gratis para imprimir y compartir.",
+               "La hoja de datos imprimible y gratis de Trial&amp;Tally: hoja de datos para objetivos del IEP, hasta 4 objetivos por estudiante."),
+    },
+}
+DOWNLOAD_ICON = ('<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14" '
+                 'fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>')
+DOC_ICON = ('<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 3h7l4 4v14H7z M14 3v4h4 M9.5 12h6 M9.5 15.5h6" '
+            'fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>')
+GDOC_LABEL = {"en": "Make an editable copy (Google Docs)", "es": "Hacer una copia editable (Documentos de Google)"}
+
+
+def datasheet_fill(content, lang, config):
+    """{{icon_download}}, {{gdoc_button}} (only once config.json has the Google Docs copy link) and
+    {{store_badge}} on the data sheet page."""
+    t = json.loads(read(SRC, "strings", f"{lang}.json"))
+    gdoc = config.get("datasheet_gdoc", {}).get(lang, "").strip()
+    button = (f'<a class="btn btn-quiet" href="{html.escape(gdoc)}">{DOC_ICON}{GDOC_LABEL[lang]}</a>' if gdoc else "")
+    return fill(content, {"icon_download": DOWNLOAD_ICON, "gdoc_button": button,
+                          "store_badge": store_badge(lang, t, config.get("appStoreURL", "").strip(), "cta")},
+                f"datasheet ({lang})")
+
+
 SUBPAGE_META = {
     "en": {
         "support": ("Support · Trial&amp;Tally", "Trial&amp;Tally support: frequently asked questions and contact."),
         "privacy": ("Privacy Policy · Trial&amp;Tally", "Trial&amp;Tally Privacy Policy: Data Not Collected."),
         "terms": ("Terms of Use · Trial&amp;Tally", "Trial&amp;Tally Terms of Use."),
+        "datasheet": ("Free SLP Data Sheet · Trial&amp;Tally",
+                      "A free printable data sheet for school SLPs: track up to four IEP goals per student, with room for the date, a note and the score each session."),
     },
     "es": {
         "support": ("Ayuda · Trial&amp;Tally", "Ayuda de Trial&amp;Tally: preguntas frecuentes y contacto."),
         "privacy": ("Política de privacidad · Trial&amp;Tally", "Política de privacidad de Trial&amp;Tally: no se recopilan datos."),
         "terms": ("Términos de uso · Trial&amp;Tally", "Términos de uso de Trial&amp;Tally."),
+        "datasheet": ("Hoja de datos gratis · Trial&amp;Tally",
+                      "Una hoja de datos imprimible y gratis para terapeutas de lenguaje escolares: registra hasta cuatro objetivos del IEP por estudiante, con espacio para la fecha, una nota y el resultado de cada sesión."),
     },
 }
 
@@ -236,7 +273,7 @@ def home_context(lang, config):
 
 # ---------------------------------------------------------------- page shell
 
-def head(lang, title, description, path, alt_paths, t_share, noindex=False, preload="", extras=()):
+def head(lang, title, description, path, alt_paths, t_share, noindex=False, preload="", extras=(), image_name="share"):
     c = CHROME[lang]
     css = "assets/site.css"
     lines = [
@@ -272,7 +309,7 @@ def head(lang, title, description, path, alt_paths, t_share, noindex=False, prel
         lines.append(preload)
     if not noindex:
         og_title, og_desc, share_alt = t_share
-        image = f"{SITE}/assets/img/share-{lang}.png"
+        image = f"{SITE}/assets/img/{image_name}-{lang}.png"
         lines += [
             '  <meta property="og:type" content="website">',
             '  <meta property="og:site_name" content="Trial&amp;Tally">',
@@ -367,6 +404,7 @@ def footer(lang, other_path, config):
           <li><a href="{prefix}/support/">{c["support"]}</a></li>
           <li><a href="{prefix}/privacy/">{c["privacy"]}</a></li>
           <li><a href="{prefix}/terms/">{c["terms"]}</a></li>
+          <li><a href="{prefix}/datasheet/">{c["datasheet"]}</a></li>
           <li><a href="{other_path}" hreflang="{other}" lang="{other}">{c["other_lang_name"]}</a></li>
         </ul>
       </nav>
@@ -375,13 +413,14 @@ def footer(lang, other_path, config):
   </footer>"""
 
 
-def page(lang, key, title, description, main_html, paths, t_share, config, scripts="", main_class="", preload=""):
+def page(lang, key, title, description, main_html, paths, t_share, config, scripts="", main_class="", preload="",
+         image_name="share"):
     path = paths[0] if lang == "en" else paths[1]
     other_path = paths[1] if lang == "en" else paths[0]
     cls = f' class="{main_class}"' if main_class else ""
     return "\n".join([
         head(lang, title, description, path, paths, t_share, preload=preload,
-             extras=head_extras(config, home=key == "home")),
+             extras=head_extras(config, home=key == "home"), image_name=image_name),
         header(lang, key, other_path),
         f'  <main id="main"{cls}>',
         main_html.rstrip(),
@@ -411,9 +450,13 @@ def build(config=None):
         for key, en_path, es_path in PAGES[1:]:
             title, desc = SUBPAGE_META[lang][key]
             content = read(SRC, "pages", lang, f"{key}.html")
+            if key == "datasheet":
+                content = datasheet_fill(content, lang, config)
             main = '    <div class="wrap prose">\n' + indent(content, 6) + "    </div>"
             rel = (f"{key}/index.html" if lang == "en" else f"es/{key}/index.html")
-            out[rel] = page(lang, key, title, desc, main, (en_path, es_path), share, config)
+            own_share = SHARE_OVERRIDES.get(key, {}).get(lang)
+            out[rel] = page(lang, key, title, desc, main, (en_path, es_path), own_share or share, config,
+                            image_name=f"share-{key}" if own_share else "share")
     # 404: bilingual, English shell, not indexed.
     content = read(SRC, "pages", "404.html")
     main = '    <div class="wrap prose">\n' + indent(content, 6) + "    </div>"

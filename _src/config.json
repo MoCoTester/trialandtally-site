@@ -22,5 +22,10 @@
     "photo_alt_es": "",
     "quote_en": "",
     "quote_es": ""
+  },
+  "datasheet_gdoc": {
+    "_comment": "'Make a copy' links to the editable Google Docs versions of the free data sheet (…/document/d/<id>/copy). Empty = the button is hidden.",
+    "en": "https://docs.google.com/document/d/1NAompdNHHvGr2pKIH9Wtg2BiCD0Oi7ANclMxlQbLTk8/copy",
+    "es": "https://docs.google.com/document/d/1OoDKnhCWbtQblLw24Rl6NPA4aHIdXvHCsMTyjwDjYQk/copy"
   }
 }

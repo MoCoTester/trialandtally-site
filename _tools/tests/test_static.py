@@ -60,7 +60,8 @@ def config_with(**changes):
 
 
 def test_coming_soon_until_url_is_set():
-    assert build.load_config()["appStoreURL"] == "", "the app isn't released yet; keep 'Coming soon'"
+    # The app is live (Nov 2026), so the real config has the link; "Coming soon" must still work when it's empty.
+    assert build.load_config()["appStoreURL"] == "https://apps.apple.com/app/id6824064215"
     pages = build.build(config_with(appStoreURL=""))
     for rel, soon in (("index.html", "Coming soon to the App Store"), ("es/index.html", "Próximamente en el App Store")):
         assert pages[rel].count(soon) == 2  # hero and final call to action
@@ -84,7 +85,7 @@ def test_app_store_url_lives_in_one_place():
             for name in filenames:
                 if name.endswith((".py", ".js", ".json", ".html", ".css")):
                     text = open(os.path.join(dirpath, name), encoding="utf-8").read()
-                    assert "id6824064215" not in text or name == "set_app_store_url.py", name
+                    assert "id6824064215" not in text or name in ("set_app_store_url.py", "config.json"), name
 
 
 def test_set_app_store_url_script(tmp_path):
@@ -94,6 +95,9 @@ def test_set_app_store_url_script(tmp_path):
     copy_path = tmp_path / "config.json"
     copy_path.write_text(original, encoding="utf-8")
     script.CONFIG = str(copy_path)
+    if json.loads(original)["appStoreURL"]:  # the live config already has the link: start from an empty one
+        original = original.replace(json.loads(original)["appStoreURL"], "")
+        copy_path.write_text(original, encoding="utf-8")
     script.subprocess.call = lambda *a, **k: 0  # don't rebuild the real pages
     sys.argv = ["set_app_store_url.py", "https://apps.apple.com/app/id6824064215"]
     assert script.main() == 0
@@ -155,7 +159,8 @@ def test_home_copy_has_no_unbacked_claims():
 SITE = "https://trialandtally.com"
 INDEXED = {"index.html": "/", "support/index.html": "/support/", "privacy/index.html": "/privacy/",
            "terms/index.html": "/terms/", "es/index.html": "/es/", "es/support/index.html": "/es/support/",
-           "es/privacy/index.html": "/es/privacy/", "es/terms/index.html": "/es/terms/"}
+           "es/privacy/index.html": "/es/privacy/", "es/terms/index.html": "/es/terms/",
+           "datasheet/index.html": "/datasheet/", "es/datasheet/index.html": "/es/datasheet/"}
 SOCIAL = {
     "Instagram": "https://www.instagram.com/trialandtally/",
     "Facebook": "https://www.facebook.com/trialandtally",
@@ -242,3 +247,37 @@ def test_smart_app_banner_switches_with_the_app_store_url():
     for rel in INDEXED:
         assert pages[rel].count('<meta name="apple-itunes-app" content="app-id=6824064215">') == 1, rel
     assert "apple-itunes-app" not in pages["404.html"]
+
+
+# ---------------------------------------------------------------- free data sheet page
+
+DATASHEET = {"en": ("datasheet/index.html", "/assets/downloads/trialandtally-data-sheet.pdf", "share-datasheet-en.png"),
+             "es": ("es/datasheet/index.html", "/assets/downloads/trialandtally-hoja-de-datos.pdf", "share-datasheet-es.png")}
+
+
+@pytest.mark.parametrize("lang", ["en", "es"])
+def test_datasheet_page_links_its_pdf_and_share_card(lang):
+    rel, pdf, share = DATASHEET[lang]
+    text = published(rel)
+    assert f'href="{pdf}" download' in text
+    assert os.path.isfile(os.path.join(ROOT, pdf.lstrip("/")))
+    with open(os.path.join(ROOT, pdf.lstrip("/")), "rb") as fh:
+        assert fh.read(5) == b"%PDF-"
+    assert f'content="{SITE}/assets/img/{share}"' in text
+    assert "apps.apple.com/app/id6824064215" in text  # App Store badge under "Want the math done for you?"
+
+
+@pytest.mark.parametrize("lang", ["en", "es"])
+def test_datasheet_google_docs_button_only_when_link_set(lang):
+    rel = DATASHEET[lang][0]
+    assert "docs.google.com" not in build.build(config_with(datasheet_gdoc={"en": "", "es": ""}))[rel]
+    assert "docs.google.com/document/d/" in build.build()[rel] and "/copy" in build.build()[rel]  # live links set
+    link = f"https://docs.google.com/document/d/TEST{lang}/copy"
+    pages = build.build(config_with(datasheet_gdoc={"en": link if lang == "en" else "", "es": link if lang == "es" else ""}))
+    assert f'href="{link}"' in pages[rel]
+
+
+@pytest.mark.parametrize("rel,href", [("index.html", "/datasheet/"), ("es/index.html", "/es/datasheet/"),
+                                      ("support/index.html", "/datasheet/"), ("es/terms/index.html", "/es/datasheet/")])
+def test_home_and_footer_link_to_datasheet(rel, href):
+    assert f'href="{href}"' in published(rel)

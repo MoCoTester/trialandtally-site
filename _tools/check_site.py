@@ -29,11 +29,12 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE_HOST = "trialandtally.com"
 # May be linked (<a href>), never loaded: the App Store and the footer's social accounts.
 LINK_ONLY_HOSTS = {"apps.apple.com", "www.instagram.com", "www.facebook.com", "www.tiktok.com",
-                   "www.youtube.com", "www.pinterest.com", "x.com", "www.threads.net"}
+                   "www.youtube.com", "www.pinterest.com", "x.com", "www.threads.net", "docs.google.com"}
 SKIP_DIRS = {".git", "_tools", "_src", "_review", ".venv", "node_modules"}
 HOME_BUDGET = 400 * 1024  # bytes, before the video (uncompressed; GitHub Pages also gzips text)
 REQUIRED_PAGES = ["index.html", "support/index.html", "privacy/index.html", "terms/index.html",
                   "es/index.html", "es/support/index.html", "es/privacy/index.html", "es/terms/index.html",
+                  "datasheet/index.html", "es/datasheet/index.html",
                   "404.html"]
 FORBIDDEN_JS = [r"document\.cookie", r"localStorage", r"sessionStorage", r"indexedDB", r"\bfetch\s*\(",
                 r"XMLHttpRequest", r"WebSocket", r"sendBeacon", r"EventSource", r"https?://"]

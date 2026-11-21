@@ -455,6 +455,16 @@ p { margin: 0 0 1em; }
 .warning { background: #fff4d6; color: #5a4300; border-color: #f0d68a; }
 @media (prefers-color-scheme: dark) { .warning { background: #3a3014; color: #ffe08a; border-color: #5a4a1c; } }
 
+/* ---------------------------------------------------------------- free data sheet */
+.btn-primary { background: var(--blue); color: var(--on-blue); }
+.btn-primary:hover { background: var(--link); }
+.download-actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 24px 0 8px; }
+.download-note { color: var(--muted); font-size: .95rem; margin-top: 4px; }
+.sheet-preview { margin: 28px 0 8px; }
+.sheet-preview img { display: block; width: 100%; max-width: 600px; height: auto; border: 1px solid var(--line); border-radius: 8px; box-shadow: var(--shadow); background: #fff; }
+.prose ol { padding-left: 1.4rem; }
+.home-datasheet { margin: 20px 0 0; }
+
 /* ---------------------------------------------------------------- reduced motion */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }

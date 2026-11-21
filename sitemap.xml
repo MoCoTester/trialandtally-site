@@ -49,4 +49,16 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://trialandtally.com/es/terms/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://trialandtally.com/terms/"/>
   </url>
+  <url>
+    <loc>https://trialandtally.com/datasheet/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://trialandtally.com/datasheet/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://trialandtally.com/es/datasheet/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://trialandtally.com/datasheet/"/>
+  </url>
+  <url>
+    <loc>https://trialandtally.com/es/datasheet/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://trialandtally.com/datasheet/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://trialandtally.com/es/datasheet/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://trialandtally.com/datasheet/"/>
+  </url>
 </urlset>
