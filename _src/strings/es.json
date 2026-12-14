@@ -12,10 +12,10 @@
   "hero_try": "Pruébalo aquí mismo, sin descargar nada",
   "coming_soon": "Próximamente en el App Store",
   "badge_alt": "Descárgalo en el App Store",
-  "shot_alt_01-session": "La pantalla de sesión de Trial&amp;Tally: pestañas de los estudiantes AB, CD y EF, y el objetivo “/r/ inicial – palabras” al 70 % (7 de 10 correctos sin ayuda, 2 con ayuda) con botones grandes de Correcto, Con ayuda e Incorrecto.",
-  "shot_alt_02-prompt": "Después de tocar Con ayuda: “¿Qué ayuda? (elige la principal)” con los botones Visual, Verbal y Física.",
+  "shot_alt_01-session": "La pantalla de sesión de Trial&amp;Tally: pestañas de los estudiantes AB, CD y EF, y el objetivo “/r/ inicial – palabras” al 70% (7 de 10 correctos sin ayuda, 2 con ayuda) con botones grandes de Correcto, Con ayuda e Incorrecto.",
+  "shot_alt_02-prompt": "Después de tocar Con ayuda: “¿Qué ayuda? (elige la principal)” con los botones Visual, Verbal y Física, y debajo el enlace “Editar tipos de ayuda…”.",
   "shot_alt_03-summary": "El resumen de la sesión del estudiante AB: precisión, conteos y porcentajes de cada resultado, ayudas usadas y una nota breve.",
-  "shot_alt_04-add-student": "La tarjeta Agregar estudiante abierta sobre una sesión: iniciales EF, dos objetivos, Agregar objetivo, Copiar objetivos de y un botón verde OK.",
+  "shot_alt_04-add-student": "La tarjeta Agregar estudiante abierta sobre una sesión: iniciales EF con la nota “Usa solo iniciales, nunca nombres.”, dos objetivos, Agregar objetivo, Copiar objetivos de y un botón verde Listo.",
   "shot_alt_05-clear": "El mensaje “¿Estás seguro?” antes de que Terminar y borrar elimine la sesión del dispositivo para siempre.",
 
   "demo_title": "Pruébalo aquí",

@@ -13,9 +13,9 @@
   "coming_soon": "Coming soon to the App Store",
   "badge_alt": "Download on the App Store",
   "shot_alt_01-session": "The Trial&amp;Tally session screen: student tabs AB, CD and EF, and the goal “/r/ initial – words” at 70% (7 of 10 correct on own, 2 prompted) with large Correct, Prompted and Incorrect buttons.",
-  "shot_alt_02-prompt": "After tapping Prompted: “Which prompt? (choose the main one)” with Visual, Verbal and Physical buttons.",
+  "shot_alt_02-prompt": "After tapping Prompted: “Which prompt? (choose the main one)” with Visual, Verbal and Physical buttons, and an “Edit prompt types…” link below them.",
   "shot_alt_03-summary": "The session summary for student AB: accuracy, counts and percentages for each outcome, prompts used, and a short note.",
-  "shot_alt_04-add-student": "The Add Student card open over a session: initials EF, two goals, Add Goal, Copy Goals From and a green Done button.",
+  "shot_alt_04-add-student": "The Add Student card open over a session: initials EF with the note “Use initials only, never names.”, two goals, Add Goal, Copy Goals From and a green Done button.",
   "shot_alt_05-clear": "The “Are you sure?” message before End &amp; Clear permanently erases the session from the device.",
 
   "demo_title": "Try it right here",
