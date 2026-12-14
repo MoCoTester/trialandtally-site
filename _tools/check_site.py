@@ -42,7 +42,9 @@ REQUIRED_PAGES = ["index.html", "support/index.html", "privacy/index.html", "ter
 OUTDATED_WORDING = [r"Everything works offline", r">\s*Works offline\s*<", r"work(s)? fully offline",
                     r"Todo funciona sin conexión", r">\s*Funciona sin conexión\s*<", r"por completo sin conexión",
                     r"how many days are left", r"cuántos días quedan",
-                    r"built with a", r"se creó junto con"]
+                    r"built with a", r"se creó junto con",
+                    # Data sheet page (Q17, round WEB-1.1b): the app keeps the session on the device until End & Clear.
+                    r"Nothing about your students is saved", r"No se guarda nada sobre tus estudiantes"]
 FORBIDDEN_JS = [r"document\.cookie", r"localStorage", r"sessionStorage", r"indexedDB", r"\bfetch\s*\(",
                 r"XMLHttpRequest", r"WebSocket", r"sendBeacon", r"EventSource", r"https?://"]
 

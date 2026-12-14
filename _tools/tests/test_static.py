@@ -297,7 +297,9 @@ def test_home_and_footer_link_to_datasheet(rel, href):
     "<p>Yes. Everything works offline. An internet", "<li>Works offline</li>", "Sessions work fully offline.",
     "<p>Sí. Todo funciona sin conexión.", "<li>Funciona sin conexión</li>", "funcionan por completo sin conexión",
     "The app shows how many days are left.", "La app muestra cuántos días quedan.",
-    "Trial&amp;Tally was built with a practicing", "Trial&amp;Tally se creó junto con una terapeuta"])
+    "Trial&amp;Tally was built with a practicing", "Trial&amp;Tally se creó junto con una terapeuta",
+    "then gives you a summary to copy onto this sheet. Nothing about your students is saved. Free",
+    "para copiar en esta hoja. No se guarda nada sobre tus estudiantes. Gratis"])
 def test_checker_rejects_pre_1_1_wording(old):
     assert any(re.search(p, old, re.I) for p in check_site.OUTDATED_WORDING), old
 
@@ -306,6 +308,16 @@ def test_checker_rejects_pre_1_1_wording(old):
     "<li>Sessions work offline</li>", "which normally works offline too",
     "<li>Las sesiones funcionan sin conexión</li>", "también funciona sin conexión con lo que",
     "Home shows the day your trial ends", "Trial&amp;Tally was built by a practicing",
-    "Trial&amp;Tally fue creada por una terapeuta"])
+    "Trial&amp;Tally fue creada por una terapeuta",
+    "Nothing is kept after End &amp; Clear.", "Nada se guarda después de Terminar y borrar."])
 def test_checker_allows_1_1_wording(new):
     assert not any(re.search(p, new, re.I) for p in check_site.OUTDATED_WORDING), new
+
+
+# ---------------------------------------------------------------- data sheet sentence (Q17, round WEB-1.1b)
+
+@pytest.mark.parametrize("rel,sentence", [
+    ("datasheet/index.html", "then gives you a summary to copy onto this sheet. Nothing is kept after End &amp; Clear. Free for 7 days"),
+    ("es/datasheet/index.html", "para copiar en esta hoja. Nada se guarda después de Terminar y borrar. Gratis por 7 días")])
+def test_datasheet_says_nothing_is_kept_after_end_and_clear(rel, sentence):
+    assert sentence in main_text(published(rel))
