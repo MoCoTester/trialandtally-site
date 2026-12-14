@@ -21,7 +21,7 @@ DEMO = {
     "es": {"correct": "Correcto", "incorrect": "Incorrecto", "prompted": "Con ayuda", "verbal": "Verbal",
            "see": "Ver resumen", "hide": "Ocultar resumen", "end": "Terminar y borrar", "cancel": "Cancelar",
            "counts": None, "none": "Aún no hay ensayos",
-           "pct": "{n} %", "live_pct": "{n} por ciento", "cleared": "Demostración borrada"},
+           "pct": "{n}%", "live_pct": "{n} por ciento", "cleared": "Demostración borrada"},
 }
 
 
@@ -162,7 +162,7 @@ def test_demo_flow(open_page, lang, viewport):
                "", "STUDENT: CD", "Goal 1: Following 2-step directions",
                "  Accuracy: 100%  (1 of 1 correct on own)"],
         "es": ["ESTUDIANTE: AB", "Objetivo 1: /r/ inicial – palabras",
-               "  Precisión: 33 %  (1 de 3 correcto sin ayuda)",
+               "  Precisión: 33%  (1 de 3 correcto sin ayuda)",
                "  Correcto sin ayuda ......  1  (33%)",
                "  Con ayuda – correcto ....  1  (33%)",
                "  Con ayuda – incorrecto ..  0   (0%)",
@@ -170,7 +170,7 @@ def test_demo_flow(open_page, lang, viewport):
                "  Ayudas usadas (1):",
                "    Verbal 1  (1 correcto, 0 incorrectos)",
                "", "ESTUDIANTE: CD", "Objetivo 1: Seguir instrucciones de 2 pasos",
-               "  Precisión: 100 %  (1 de 1 correcto sin ayuda)"],
+               "  Precisión: 100%  (1 de 1 correcto sin ayuda)"],
     }[lang]
     lines = text.split("\n")
     assert lines[0] == ("Trial&Tally — Session Summary" if lang == "en" else "Trial&Tally — Resumen de la sesión")

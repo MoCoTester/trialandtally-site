@@ -76,10 +76,10 @@ export const TEXT = {
     goal: (n, label) => (label.trim() ? `Objetivo ${n}: ${label}` : `Objetivo ${n}`),
     noTrials: "No se registraron ensayos.",
     noTrialsYet: "Aún no hay ensayos",
-    // The goal card localizes "%lld%%" as "70 %"; the plain-text export keeps "(70%)" like the app.
-    cardPercent: (p) => `${p} %`,
+    // Since app 1.1 (6) Spanish writes "70%" with no space, like English (app DECISIONS.md F19).
+    cardPercent: (p) => `${p}%`,
     accuracyLine: (p, c, t) =>
-      `Precisión: ${p} %  (${c} de ${t} ${es1(c, "correcto sin ayuda", "correctos sin ayuda")})`,
+      `Precisión: ${p}%  (${c} de ${t} ${es1(c, "correcto sin ayuda", "correctos sin ayuda")})`,
     correctOnOwn: (c, t) => `${c} de ${t} ${es1(c, "correcto sin ayuda", "correctos sin ayuda")}`,
     prompted: (n) => `${n} con ayuda`,
     rows: ["Correcto sin ayuda", "Con ayuda – correcto", "Con ayuda – incorrecto", "Incorrecto, sin ayuda"],

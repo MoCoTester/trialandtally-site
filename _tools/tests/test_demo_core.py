@@ -2,6 +2,8 @@
 Chrome. Expected values come from the app's own tests:
 TrialAndTallyTests/ScoringTests.swift and SummaryTests.swift (sample from REQUIREMENTS.md,
 rounding table, 600-trial case, plain-text layout) and the Spanish String Catalog wording."""
+import re
+
 import pytest
 
 pytestmark = pytest.mark.usefixtures("base_url")
@@ -138,7 +140,7 @@ def test_spanish_wording_and_plurals(js):
     assert lines[4:] == [
         "ESTUDIANTE: AB",
         "Objetivo 1: /r/ inicial – palabras",
-        "  Precisión: 65 %  (13 de 20 correctos sin ayuda)",
+        "  Precisión: 65%  (13 de 20 correctos sin ayuda)",
         "  Correcto sin ayuda ...... 13  (65%)",
         "  Con ayuda – correcto ....  4  (20%)",
         "  Con ayuda – incorrecto ..  2  (10%)",
@@ -153,7 +155,7 @@ def test_spanish_wording_and_plurals(js):
 
 def test_spanish_singular_correct(js):
     text = summary(js, [session([{"label": "", "trials": trials("1c 9i")}])], "es")
-    assert "Precisión: 10 %  (1 de 10 correcto sin ayuda)" in text
+    assert "Precisión: 10%  (1 de 10 correcto sin ayuda)" in text
     assert "\nObjetivo 1\n" in text
 
 
@@ -170,7 +172,17 @@ def test_goal_card_counts_line(js, lang, spec, expected):
 
 
 def test_card_percent_format(js):
-    assert js("return [m.TEXT.en.cardPercent(70), m.TEXT.es.cardPercent(70)]") == ["70%", "70 %"]
+    assert js("return [m.TEXT.en.cardPercent(70), m.TEXT.es.cardPercent(70)]") == ["70%", "70%"]
+
+
+@pytest.mark.parametrize("lang", ["en", "es"])
+def test_no_space_before_percent(js, lang):
+    # App 1.1 (6) writes "70%" in Spanish too (app DECISIONS.md F19): "70 %" must not come back,
+    # on the goal card or in the summary text (any space, including no-break spaces).
+    assert js("return arg[0].map(p => m.TEXT[arg[1]].cardPercent(p))", [[0, 7, 70, 100], lang]) == ["0%", "7%", "70%", "100%"]
+    text = summary(js, [session([{"label": "", "trials": trials("7c 2pc:Visual 1i")}])], lang)
+    assert "70%  (7 " in text
+    assert not re.search(r"\d[ \u00a0\u202f]%", text)
 
 
 @pytest.mark.parametrize("sessions,minutes,week,year", [
