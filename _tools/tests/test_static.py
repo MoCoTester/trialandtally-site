@@ -136,12 +136,20 @@ def strip_wrapper(text):
                                  "es/support/index.html", "es/privacy/index.html", "es/terms/index.html"])
 def test_legal_and_support_content_unchanged(rel):
     """Support, Privacy and Terms keep the exact content they had before the redesign (commit
-    71bd51f on main); only the page around it changed."""
+    71bd51f on main); only the page around it changed. The one exception is the app 1.1 wording
+    (round WEB-1.1), listed old -> new in web11_changes.json: each old text must appear exactly once
+    and nothing else may differ."""
     old = subprocess.run(["git", "-C", ROOT, "show", f"71bd51f:{rel}"], capture_output=True, text=True)
     if old.returncode != 0:
         pytest.skip("git history not available")
+    expected = main_text(old.stdout)
+    with open(os.path.join(TOOLS, "tests", "web11_changes.json"), encoding="utf-8") as fh:
+        changes = json.load(fh)["changes"]
+    for before, after in changes.get(rel, []):
+        assert expected.count(before) == 1, (rel, before)
+        expected = expected.replace(before, after)
     new = open(os.path.join(ROOT, rel), encoding="utf-8").read()
-    assert strip_wrapper(main_text(new)) == main_text(old.stdout)
+    assert strip_wrapper(main_text(new)) == expected
 
 
 def test_home_copy_has_no_unbacked_claims():
@@ -281,3 +289,23 @@ def test_datasheet_google_docs_button_only_when_link_set(lang):
                                       ("support/index.html", "/datasheet/"), ("es/terms/index.html", "/es/datasheet/")])
 def test_home_and_footer_link_to_datasheet(rel, href):
     assert f'href="{href}"' in published(rel)
+
+
+# ---------------------------------------------------------------- app 1.1 wording (round WEB-1.1)
+
+@pytest.mark.parametrize("old", [
+    "<p>Yes. Everything works offline. An internet", "<li>Works offline</li>", "Sessions work fully offline.",
+    "<p>Sí. Todo funciona sin conexión.", "<li>Funciona sin conexión</li>", "funcionan por completo sin conexión",
+    "The app shows how many days are left.", "La app muestra cuántos días quedan.",
+    "Trial&amp;Tally was built with a practicing", "Trial&amp;Tally se creó junto con una terapeuta"])
+def test_checker_rejects_pre_1_1_wording(old):
+    assert any(re.search(p, old, re.I) for p in check_site.OUTDATED_WORDING), old
+
+
+@pytest.mark.parametrize("new", [
+    "<li>Sessions work offline</li>", "which normally works offline too",
+    "<li>Las sesiones funcionan sin conexión</li>", "también funciona sin conexión con lo que",
+    "Home shows the day your trial ends", "Trial&amp;Tally was built by a practicing",
+    "Trial&amp;Tally fue creada por una terapeuta"])
+def test_checker_allows_1_1_wording(new):
+    assert not any(re.search(p, new, re.I) for p in check_site.OUTDATED_WORDING), new

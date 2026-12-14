@@ -1,0 +1,77 @@
+{
+ "_comment": "Round WEB-1.1 (app 1.1): the only changes allowed to Support and Privacy since 71bd51f. Old text -> new text, whitespace collapsed.",
+ "changes": {
+  "support/index.html": [
+   [
+    "<p>Yes. Everything works offline. An internet connection is only needed to start the free trial, buy or restore the unlock, and open the support and rating links.</p>",
+    "<p>Sessions work offline. To start a new session, the app checks your purchase with the App Store, which normally works offline too, using what’s saved on your device. If that check can’t be done, a session that’s already open keeps recording, and new sessions can start once the App Store can be reached. You also need a connection to start the free trial, buy or restore the unlock, and open the support and rating links.</p>"
+   ],
+   [
+    "The app shows how many days are left.</p>",
+    "Home shows the day your trial ends, and the trial runs until midnight that day.</p>"
+   ],
+   [
+    "so copy or share your summary before you clear.</p>",
+    "so copy or share your summary before you clear. If you used Copy Text, the copied summary stays on this device’s clipboard so you can paste it after clearing. It never goes to your other devices, it expires after an hour, and it’s emptied when you start your next session.</p>"
+   ],
+   [
+    "Nothing is cleared automatically. (Deleting the app",
+    "Nothing is cleared automatically, except a session file that is damaged and can’t be opened; the app then tells you. If a change ever can’t be saved (for example, the device is full), the app shows a notice and tries again. (Deleting the app"
+   ],
+   [
+    "nothing to sync, lose, or leak.</p> ",
+    "nothing to sync, lose, or leak.</p> <h3>Do I need district approval?</h3> <p>Trial&amp;Tally has no accounts, no servers and collects no data, so there’s nothing on our side for your district to review. Your district may still have rules about which apps you use and where shared summaries go, so check with them if you’re not sure.</p> "
+   ]
+  ],
+  "es/support/index.html": [
+   [
+    "<p>Sí. Todo funciona sin conexión. Solo necesitas conexión a internet para iniciar la prueba gratis, comprar o restaurar el desbloqueo y abrir los enlaces de ayuda y de calificación.</p>",
+    "<p>Las sesiones funcionan sin conexión. Para empezar una sesión nueva, la app verifica tu compra con el App Store, lo que normalmente también funciona sin conexión con lo que está guardado en tu dispositivo. Si no se puede verificar, una sesión que ya esté abierta sigue registrando, y podrás empezar sesiones nuevas cuando haya conexión con el App Store. También necesitas conexión para iniciar la prueba gratis, comprar o restaurar el desbloqueo y abrir los enlaces de ayuda y de calificación.</p>"
+   ],
+   [
+    "La app muestra cuántos días quedan.</p>",
+    "La pantalla de inicio muestra el día en que termina tu prueba, y la prueba funciona hasta la medianoche de ese día.</p>"
+   ],
+   [
+    "así que copia o comparte tu resumen antes de borrar.</p>",
+    "así que copia o comparte tu resumen antes de borrar. Si usaste Copiar texto, el resumen copiado se queda en el portapapeles de este dispositivo para que puedas pegarlo después de borrar. Nunca pasa a tus otros dispositivos, caduca después de una hora y se vacía al empezar tu siguiente sesión.</p>"
+   ],
+   [
+    "Nada se borra automáticamente. (Si eliminas",
+    "Nada se borra automáticamente, salvo un archivo de sesión dañado que no se puede abrir; en ese caso, la app te avisa. Si alguna vez no se puede guardar un cambio (por ejemplo, si el dispositivo está lleno), la app muestra un aviso y lo vuelve a intentar. (Si eliminas"
+   ],
+   [
+    "no hay nada que sincronizar, perder o filtrar.</p> ",
+    "no hay nada que sincronizar, perder o filtrar.</p> <h3>¿Necesito la aprobación de mi distrito?</h3> <p>Trial&amp;Tally no tiene cuentas ni servidores y no recopila datos, así que no hay nada de nuestro lado que tu distrito tenga que revisar. Aun así, tu distrito puede tener reglas sobre qué apps usas y a dónde van los resúmenes que compartes; consúltalo si tienes dudas.</p> "
+   ]
+  ],
+  "privacy/index.html": [
+   [
+    "Effective: October 18, 2026",
+    "Effective: December 14, 2026"
+   ],
+   [
+    "Nothing is kept after that, and there is no session history.</li>",
+    "Nothing is kept after that, and there is no session history. If you copied the summary, it stays on this device’s clipboard until you start your next session, or for up to an hour.</li>"
+   ],
+   [
+    "and remembers your trial start date there.",
+    "and remembers your trial start date and the latest date and time it has seen there."
+   ]
+  ],
+  "es/privacy/index.html": [
+   [
+    "Vigente desde: 18 de octubre de 2026",
+    "Vigente desde: 14 de diciembre de 2026"
+   ],
+   [
+    "Después no se guarda nada y no hay historial de sesiones.</li>",
+    "Después no se guarda nada y no hay historial de sesiones. Si copiaste el resumen, se queda en el portapapeles de este dispositivo hasta que empieces tu siguiente sesión, o hasta una hora como máximo.</li>"
+   ],
+   [
+    "y recuerda ahí la fecha de inicio de tu prueba.",
+    "y recuerda ahí la fecha de inicio de tu prueba y la última fecha y hora que ha visto."
+   ]
+  ]
+ }
+}
