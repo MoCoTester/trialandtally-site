@@ -13,9 +13,9 @@
   "coming_soon": "Coming soon to the App Store",
   "badge_alt": "Download on the App Store",
   "shot_alt_01-session": "The Trial&amp;Tally session screen: student tabs AB, CD and EF, and the goal “/r/ initial – words” at 70% (7 of 10 correct on own, 2 prompted) with large Correct, Prompted and Incorrect buttons.",
-  "shot_alt_02-prompt": "After tapping Prompted: “Which prompt? (choose the main one)” with Visual, Verbal and Physical buttons.",
+  "shot_alt_02-prompt": "After tapping Prompted: “Which prompt? (choose the main one)” with Visual, Verbal and Physical buttons, and an “Edit prompt types…” link below them.",
   "shot_alt_03-summary": "The session summary for student AB: accuracy, counts and percentages for each outcome, prompts used, and a short note.",
-  "shot_alt_04-add-student": "The Add Student card open over a session: initials EF, two goals, Add Goal, Copy Goals From and a green Done button.",
+  "shot_alt_04-add-student": "The Add Student card open over a session: initials EF with the note “Use initials only, never names.”, two goals, Add Goal, Copy Goals From and a green Done button.",
   "shot_alt_05-clear": "The “Are you sure?” message before End &amp; Clear permanently erases the session from the device.",
 
   "demo_title": "Try it right here",
@@ -99,14 +99,14 @@
   "privacy_link": "Read the privacy policy",
 
   "maker_title": "Made by a school SLP",
-  "maker_text": "Trial&amp;Tally was built with a practicing school speech-language pathologist, for the way school sessions really run: groups that change by the minute, students who arrive late, and a paper data sheet that still needs filling in. It was shaped by testing in real sessions.",
+  "maker_text": "Trial&amp;Tally was built by a practicing school speech-language pathologist, for the way school sessions really run: groups that change by the minute, students who arrive late, and a paper data sheet that still needs filling in. It was shaped by testing in real sessions.",
 
   "who_title": "Who it’s for",
   "who_items": [
     {"title": "Speech-language pathologists", "text": "Articulation, language and social goals in mixed groups."},
     {"title": "Occupational therapists", "text": "Fine-motor and daily-living goals, trial by trial."},
     {"title": "Special education teachers", "text": "IEP goal data during small-group instruction."},
-    {"title": "ABA therapists", "text": "Discrete trials with the prompt level for each one."},
+    {"title": "ABA therapists", "text": "Discrete trials with the prompt level for each one. Rename the prompt levels to match your hierarchy."},
     {"title": "Tutors", "text": "Quick accuracy checks on any skill you practice."}
   ],
 
@@ -118,15 +118,17 @@
     "Family Sharing for the unlock",
     "iPhone and iPad (iOS and iPadOS 17 or later)",
     "English and Spanish",
-    "Works offline"
+    "Sessions work offline"
   ],
   "faq_title": "Questions",
   "faq_items": [
     {"q": "Is it a subscription?", "a": "No. After the 7-day free trial, a one-time $4.99 purchase unlocks Trial&amp;Tally for good. With Family Sharing, your family gets the unlock too."},
     {"q": "What happens when the trial ends?", "a": "You can’t start new sessions until you unlock. A session that’s already open can keep recording until midnight that day, and after that you can still view, share and clear it. You never lose data you’ve already recorded."},
-    {"q": "Does it need the internet?", "a": "No. Sessions work fully offline. You only need a connection to start the free trial, buy or restore the unlock, and open the support and rating links."},
-    {"q": "Can I change the prompt types and button labels?", "a": "Yes. In Settings you can rename, add, reorder and delete prompt types, and rename the Correct, Prompted and Incorrect buttons."},
-    {"q": "How many students and goals?", "a": "Up to 6 students per session and up to 5 goals per student. Add students and goals any time during the session."}
+    {"q": "Does it need the internet?", "a": "Sessions work offline. To start a new session, the app checks your purchase with the App Store, which normally works offline too, using what’s saved on your device. If that check can’t be done, a session that’s already open keeps recording, and new sessions can start once the App Store can be reached. You also need a connection to start the free trial, buy or restore the unlock, and open the support and rating links."},
+    {"q": "Can I change the prompt types and button labels?", "a": "Yes. In Settings you can rename, add, reorder and delete prompt types, and rename the Correct, Prompted and Incorrect buttons. During a session, tap “Edit prompt types…” under the prompt choices to rename or add them on the spot; types you’ve already used in that session can be renamed but not deleted."},
+    {"q": "How many students and goals?", "a": "Up to 6 students per session and up to 5 goals per student. Add students and goals any time during the session."},
+    {"q": "Why is there no session history?", "a": "By design, for student privacy. Trial&amp;Tally is a tally pad for one live session, not a record-keeping system: you tally, copy the summary to your data sheet or district system, then tap End &amp; Clear. Nothing carries over between sessions, so there’s nothing to sync, lose or leak."},
+    {"q": "Do I need district approval?", "a": "Trial&amp;Tally has no accounts, no servers and collects no data, so there’s nothing on our side for your district to review. Your district may still have rules about which apps you use and where shared summaries go, so check with them if you’re not sure."}
   ],
   "faq_more": "More answers on the Support page",
   "datasheet_promo": "Keep a paper record too? <a href=\"/datasheet/\">Get our free printable data sheet</a>.",

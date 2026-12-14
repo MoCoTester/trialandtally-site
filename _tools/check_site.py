@@ -36,6 +36,13 @@ REQUIRED_PAGES = ["index.html", "support/index.html", "privacy/index.html", "ter
                   "es/index.html", "es/support/index.html", "es/privacy/index.html", "es/terms/index.html",
                   "datasheet/index.html", "es/datasheet/index.html",
                   "404.html"]
+# Untrue since app 1.1 (WEBSITE-CHANGES.md items 1, 3, 6f): offline promises without the App Store
+# check, a day count the app no longer shows, and "built with" instead of "built by".
+# "Sessions work offline" and "normally works offline too" are the 1.1 wording and stay allowed.
+OUTDATED_WORDING = [r"Everything works offline", r">\s*Works offline\s*<", r"work(s)? fully offline",
+                    r"Todo funciona sin conexión", r">\s*Funciona sin conexión\s*<", r"por completo sin conexión",
+                    r"how many days are left", r"cuántos días quedan",
+                    r"built with a", r"se creó junto con"]
 FORBIDDEN_JS = [r"document\.cookie", r"localStorage", r"sessionStorage", r"indexedDB", r"\bfetch\s*\(",
                 r"XMLHttpRequest", r"WebSocket", r"sendBeacon", r"EventSource", r"https?://"]
 
@@ -382,6 +389,13 @@ def main():
             for pattern in FORBIDDEN_JS:
                 if re.search(pattern, code):
                     errors.append(f"{f}: forbidden in site JS: {pattern}")
+
+    # Wording that stopped being true with app 1.1 (round WEB-1.1) must not come back.
+    for f in html_files:
+        text = re.sub(r"\s+", " ", pages[f][1])
+        for phrase in OUTDATED_WORDING:
+            if re.search(phrase, text, re.I):
+                errors.append(f"{f}: outdated wording (untrue since app 1.1): {phrase}")
 
     # sitemap.xml and robots.txt
     errors += check_sitemap(english, spanish)

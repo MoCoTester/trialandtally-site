@@ -12,10 +12,10 @@
   "hero_try": "Pruébalo aquí mismo, sin descargar nada",
   "coming_soon": "Próximamente en el App Store",
   "badge_alt": "Descárgalo en el App Store",
-  "shot_alt_01-session": "La pantalla de sesión de Trial&amp;Tally: pestañas de los estudiantes AB, CD y EF, y el objetivo “/r/ inicial – palabras” al 70 % (7 de 10 correctos sin ayuda, 2 con ayuda) con botones grandes de Correcto, Con ayuda e Incorrecto.",
-  "shot_alt_02-prompt": "Después de tocar Con ayuda: “¿Qué ayuda? (elige la principal)” con los botones Visual, Verbal y Física.",
+  "shot_alt_01-session": "La pantalla de sesión de Trial&amp;Tally: pestañas de los estudiantes AB, CD y EF, y el objetivo “/r/ inicial – palabras” al 70% (7 de 10 correctos sin ayuda, 2 con ayuda) con botones grandes de Correcto, Con ayuda e Incorrecto.",
+  "shot_alt_02-prompt": "Después de tocar Con ayuda: “¿Qué ayuda? (elige la principal)” con los botones Visual, Verbal y Física, y debajo el enlace “Editar tipos de ayuda…”.",
   "shot_alt_03-summary": "El resumen de la sesión del estudiante AB: precisión, conteos y porcentajes de cada resultado, ayudas usadas y una nota breve.",
-  "shot_alt_04-add-student": "La tarjeta Agregar estudiante abierta sobre una sesión: iniciales EF, dos objetivos, Agregar objetivo, Copiar objetivos de y un botón verde OK.",
+  "shot_alt_04-add-student": "La tarjeta Agregar estudiante abierta sobre una sesión: iniciales EF con la nota “Usa solo iniciales, nunca nombres.”, dos objetivos, Agregar objetivo, Copiar objetivos de y un botón verde Listo.",
   "shot_alt_05-clear": "El mensaje “¿Estás seguro?” antes de que Terminar y borrar elimine la sesión del dispositivo para siempre.",
 
   "demo_title": "Pruébalo aquí",
@@ -99,14 +99,14 @@
   "privacy_link": "Leer la política de privacidad",
 
   "maker_title": "Creada por una terapeuta de lenguaje escolar",
-  "maker_text": "Trial&amp;Tally se creó junto con una terapeuta de lenguaje que trabaja en escuelas, pensando en cómo son de verdad las sesiones escolares: grupos que cambian a cada rato, estudiantes que llegan tarde y una hoja de registro en papel que hay que llenar. Se fue ajustando con pruebas en sesiones reales.",
+  "maker_text": "Trial&amp;Tally fue creada por una terapeuta de lenguaje que trabaja en escuelas, pensando en cómo son de verdad las sesiones escolares: grupos que cambian a cada rato, estudiantes que llegan tarde y una hoja de registro en papel que hay que llenar. Se fue ajustando con pruebas en sesiones reales.",
 
   "who_title": "Para quién es",
   "who_items": [
     {"title": "Terapeutas de lenguaje", "text": "Objetivos de articulación, lenguaje y habilidades sociales en grupos mixtos."},
     {"title": "Terapeutas ocupacionales", "text": "Objetivos de motricidad fina y vida diaria, ensayo por ensayo."},
     {"title": "Maestros de educación especial", "text": "Datos de los objetivos del IEP durante la instrucción en grupos pequeños."},
-    {"title": "Terapeutas ABA", "text": "Ensayos discretos con el nivel de ayuda de cada uno."},
+    {"title": "Terapeutas ABA", "text": "Ensayos discretos con el nivel de ayuda de cada uno. Cambia el nombre de los niveles de ayuda según tu jerarquía."},
     {"title": "Tutores", "text": "Revisiones rápidas de precisión en cualquier habilidad que practiquen."}
   ],
 
@@ -118,15 +118,17 @@
     "Compartir en familia para el desbloqueo",
     "iPhone y iPad (iOS y iPadOS 17 o posterior)",
     "Inglés y español",
-    "Funciona sin conexión"
+    "Las sesiones funcionan sin conexión"
   ],
   "faq_title": "Preguntas",
   "faq_items": [
     {"q": "¿Es una suscripción?", "a": "No. Después de la prueba gratis de 7 días, un pago único de $4.99 desbloquea Trial&amp;Tally para siempre. Con Compartir en familia, tu familia también recibe el desbloqueo."},
     {"q": "¿Qué pasa cuando termina la prueba?", "a": "No puedes crear sesiones nuevas hasta desbloquear la app. Una sesión que ya esté abierta puede seguir registrando hasta la medianoche de ese día, y después todavía puedes verla, compartirla y borrarla. Nunca pierdes los datos que ya registraste."},
-    {"q": "¿Necesita internet?", "a": "No. Las sesiones funcionan por completo sin conexión. Solo necesitas conexión para iniciar la prueba gratis, comprar o restaurar el desbloqueo y abrir los enlaces de ayuda y de calificación."},
-    {"q": "¿Puedo cambiar los tipos de ayuda y los nombres de los botones?", "a": "Sí. En Configuración puedes cambiar el nombre, agregar, reordenar y eliminar tipos de ayuda, y cambiar el nombre de los botones Correcto, Con ayuda e Incorrecto."},
-    {"q": "¿Cuántos estudiantes y objetivos?", "a": "Hasta 6 estudiantes por sesión y hasta 5 objetivos por estudiante. Agrega estudiantes y objetivos en cualquier momento de la sesión."}
+    {"q": "¿Necesita internet?", "a": "Las sesiones funcionan sin conexión. Para empezar una sesión nueva, la app verifica tu compra con el App Store, lo que normalmente también funciona sin conexión con lo que está guardado en tu dispositivo. Si no se puede verificar, una sesión que ya esté abierta sigue registrando, y podrás empezar sesiones nuevas cuando haya conexión con el App Store. También necesitas conexión para iniciar la prueba gratis, comprar o restaurar el desbloqueo y abrir los enlaces de ayuda y de calificación."},
+    {"q": "¿Puedo cambiar los tipos de ayuda y los nombres de los botones?", "a": "Sí. En Configuración puedes cambiar el nombre, agregar, reordenar y eliminar tipos de ayuda, y cambiar el nombre de los botones Correcto, Con ayuda e Incorrecto. Durante la sesión, toca “Editar tipos de ayuda…” debajo de las opciones de ayuda para cambiarles el nombre o agregarlos en el momento; a los tipos que ya usaste en esa sesión les puedes cambiar el nombre, pero no los puedes eliminar."},
+    {"q": "¿Cuántos estudiantes y objetivos?", "a": "Hasta 6 estudiantes por sesión y hasta 5 objetivos por estudiante. Agrega estudiantes y objetivos en cualquier momento de la sesión."},
+    {"q": "¿Por qué no hay historial de sesiones?", "a": "Es intencional, para proteger la privacidad de los estudiantes. Trial&amp;Tally es una hoja de conteo para una sesión en vivo, no un sistema de expedientes: registras, copias el resumen en tu hoja de registro o en el sistema de tu distrito y luego tocas Terminar y borrar. Nada pasa de una sesión a otra, así que no hay nada que sincronizar, perder o filtrar."},
+    {"q": "¿Necesito la aprobación de mi distrito?", "a": "Trial&amp;Tally no tiene cuentas ni servidores y no recopila datos, así que no hay nada de nuestro lado que tu distrito tenga que revisar. Aun así, tu distrito puede tener reglas sobre qué apps usas y a dónde van los resúmenes que compartes; consúltalo si tienes dudas."}
   ],
   "faq_more": "Más respuestas en la página de Ayuda",
   "datasheet_promo": "¿También llevas un registro en papel? <a href=\"/es/datasheet/\">Descarga nuestra hoja de datos imprimible y gratis</a>.",
